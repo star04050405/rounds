@@ -213,7 +213,7 @@ function pauseT(){
  else{T.paused=true;clearTimeout(T.tid);$('tpause').textContent='继续'}
 }
 function quitT(){
- var done=T.phase==='WORK'?T.round:T.round;
+ var done=T.phase==='DONE'?0:T.round;  // DONE 已由 finish() 记录过，避免双记
  if(done>0)record(done);
  clearTimeout(T.tid);T.on=false;
  $('train').style.display='none';$('home').style.display='block';
