@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>rounds. 有氧搏击训练场</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F0413C">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;background:#FAF6EF;color:#1E1B18;line-height:1.9;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px 70px;position:relative}
+/* 装饰层 */
+.deco{position:relative;overflow:hidden;border-radius:24px;padding:36px 22px 30px;margin-top:20px;background:#2BB3C0}
+.deco .blob1{position:absolute;width:180px;height:180px;background:#C6D93A;border-radius:58% 42% 62% 38%/55% 48% 52% 45%;top:-60px;right:-40px}
+.deco .blob2{position:absolute;width:130px;height:130px;background:#F2B7CE;border-radius:45% 55% 40% 60%/60% 42% 58% 40%;bottom:-40px;left:-30px}
+.deco .spiral{position:absolute;width:86px;height:86px;top:14px;left:16px;opacity:.9}
+.deco .star{position:absolute;font-size:1rem;color:#F2B7CE}
+.hero{position:relative;text-align:center}
+.spot{font-size:.62rem;letter-spacing:.34em;color:#FAF6EF;font-family:Courier New,monospace;font-weight:700}
+h1{font-size:2.3rem;font-weight:900;letter-spacing:-.01em;color:#FFF;line-height:1.15;margin:6px 0 2px;text-shadow:2px 2px 0 #1E1B18}
+.sub{font-size:.78rem;color:#FFF;font-weight:700;background:#1E1B18;display:inline-block;border-radius:99px;padding:3px 14px;margin-top:8px}
+/* 城市剪影 */
+.sky{display:block;width:100%;margin-top:14px}
+/* 统计 */
+.stats{display:flex;gap:10px;margin-top:16px}
+.scard{flex:1;border-radius:18px;padding:13px 12px;color:#FFF;text-align:center;position:relative;overflow:hidden}
+.scard .v{font-size:1.35rem;font-weight:900}
+.scard .k{font-size:.58rem;font-weight:800;letter-spacing:.14em;opacity:.9}
+.s1{background:#F0413C}.s2{background:#F2B7CE;color:#1E1B18}.s3{background:#C6D93A;color:#1E1B18}
+.s2 .v,.s3 .v{color:#1E1B18}
+/* 预设课 */
+h2.sec{font-size:1.02rem;font-weight:900;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2.sec::before{content:"";width:10px;height:10px;background:#F0413C;border-radius:3px}
+.courses{display:flex;flex-direction:column;gap:11px}
+.co{border-radius:18px;padding:15px 16px;color:#FFF;cursor:pointer;position:relative;overflow:hidden;transition:.15s}
+.co:active{transform:scale(.985)}
+.co h3{font-size:.98rem;font-weight:900}
+.co p{font-size:.72rem;font-weight:600;opacity:.95}
+.co .tag{position:absolute;right:14px;top:14px;background:#FFF;color:#1E1B18;font-size:.6rem;font-weight:900;border-radius:99px;padding:3px 10px}
+.co .go{position:absolute;right:14px;bottom:12px;font-size:.7rem;font-weight:900;background:#1E1B18;border-radius:99px;padding:5px 12px}
+.c1{background:#F0413C}.c2{background:#2BB3C0}.c3{background:#1E1B18}
+/* 组合卡库 */
+.combos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cb{border:2px solid #1E1B18;background:#FFF;border-radius:12px;padding:7px 11px;font-size:.68rem;font-weight:800;cursor:pointer;position:relative}
+.cb b{color:#F0413C}
+.cb::after{content:"★";position:absolute;top:-7px;right:-6px;font-size:.6rem;color:#C6D93A}
+/* 训练页（全屏） */
+#train{display:none;position:fixed;inset:0;z-index:99;padding:0;flex-direction:column}
+#train .bg{position:absolute;inset:0;transition:background .5s}
+#train .inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#FFF}
+.ph{font-size:.85rem;font-weight:900;letter-spacing:.3em;background:#1E1B18;border-radius:99px;padding:5px 16px}
+.big{font-size:5.4rem;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.combo{margin-top:6px;font-size:1.15rem;font-weight:900;letter-spacing:.02em;background:rgba(0,0,0,.22);border-radius:14px;padding:8px 16px;max-width:92%}
+.rinfo{font-size:.66rem;font-weight:800;letter-spacing:.2em;margin-top:14px;opacity:.9;font-family:Courier New,monospace}
+.tctl{display:flex;gap:10px;margin-top:26px}
+.tbtn{border:none;border-radius:99px;font-size:.8rem;font-weight:900;padding:13px 22px;font-family:inherit;cursor:pointer;background:#FFF;color:#1E1B18}
+.tbtn.dark{background:#1E1B18;color:#FFF}
+/* 记录 */
+.hist{margin-top:8px}
+.hrow{display:flex;gap:10px;align-items:center;font-size:.78rem;border-bottom:2px dashed #E5DECF;padding:8px 2px}
+.hrow .d{font-family:Courier New,monospace;color:#8B8578;font-size:.66rem;min-width:76px}
+.hrow .r{font-weight:900;color:#F0413C}
+.foot{text-align:center;padding:22px 0 0;margin-top:24px;border-top:2px dashed #E5DECF}
+.foot p{font-size:.56rem;color:#A29B8B;line-height:2.2}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(12px);background:#1E1B18;color:#FFF;font-size:.74rem;font-weight:800;padding:9px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:120}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+ <header class="deco">
+  <div class="blob1"></div><div class="blob2"></div>
+  <svg class="spiral" viewBox="0 0 100 100" fill="none"><path d="M50 50 m0-2 a2 2 0 1 1 -2 2 a4 4 0 1 1 4-4 a8 8 0 1 1 -8 8 a12 12 0 1 1 12-12 a16 16 0 1 1 -16 16 a20 20 0 1 1 20-20 a24 24 0 1 1 -24 24 a28 28 0 1 1 28-28" stroke="#F0413C" stroke-width="6" stroke-linecap="round"/></svg>
+  <span class="star" style="top:30px;right:28px">★</span>
+  <span class="star" style="top:64px;right:52px;color:#C6D93A">★</span>
+  <div class="hero">
+   <div class="spot">CARDIO COMBAT · TRAINING YARD</div>
+   <h1>rounds.</h1>
+   <div class="sub">有氧搏击训练场 · 打完你的回合</div>
+  </div>
+  <svg class="sky" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 46 L0 30 L12 30 L12 18 L22 18 L22 30 L34 30 L34 10 L46 10 L46 26 L58 26 L58 14 L72 14 L72 30 L84 30 L84 6 L96 6 L98 30 L110 30 L110 16 L124 16 L124 30 L136 30 L136 22 L150 22 L150 30 L166 30 L166 12 L180 12 L180 30 L194 30 L194 18 L208 18 L208 30 L222 30 L222 8 L236 8 L238 30 L250 30 L250 16 L264 16 L264 30 L278 30 L278 24 L292 24 L292 30 L306 30 L306 10 L320 10 L320 30 L334 30 L334 18 L348 18 L348 30 L362 30 L362 14 L378 14 L378 30 L400 30 L400 46 Z" fill="#1E1B18"/><g fill="#F2B7CE"><rect x="44" y="4" width="3" height="3"/><rect x="90" y="0" width="3" height="3"/><rect x="130" y="10" width="3" height="3"/><rect x="218" y="12" width="3" height="3"/><rect x="232" y="2" width="3" height="3"/><rect x="302" y="4" width="3" height="3"/><rect x="356" y="8" width="3" height="3"/></g></svg>
+ </header>
+ <div class="stats">
+  <div class="scard s1"><div class="v" id="stTotal">0</div><div class="k">总回合</div></div>
+  <div class="scard s2"><div class="v" id="stDays">0</div><div class="k">训练日</div></div>
+  <div class="scard s3"><div class="v" id="stStreak">0</div><div class="k">连击</div></div>
+ </div>
+
+ <h2 class="sec">选一节课，开打</h2>
+ <div class="courses">
+  <div class="co c1" onclick="startCourse(0)"><span class="tag">轻量</span><h3>首秀课 · 4 回合</h3><p>每回合 90 秒 · 休 30 秒 · 约 8 分钟 —— 第一次来打这个</p><span class="go">开打 →</span></div>
+  <div class="co c2" onclick="startCourse(1)"><span class="tag">标准</span><h3>日课 · 6 回合</h3><p>每回合 2 分钟 · 休 30 秒 · 约 16 分钟 —— 每天的主力课</p><span class="go">开打 →</span></div>
+  <div class="co c3" onclick="startCourse(2)"><span class="tag">猛击</span><h3>燃脂赛 · 8 回合</h3><p>每回合 2 分钟 · 休 20 秒 · 约 21 分钟 —— 想出一身汗就它</p><span class="go">开打 →</span></div>
+ </div>
+
+ <h2 class="sec">动作组合卡 · 点卡看教学要点</h2>
+ <div class="combos" id="combos"></div>
+
+ <h2 class="sec">训练记录</h2>
+ <div class="hist" id="hist"></div>
+
+ <div class="foot">
+  <p>rounds. 有氧搏击训练场 · 回合计时器+组合抽卡+训练记录<br>开打前活动关节 · 量力而行 · 长期不适请咨询医生 · 数据保存在本机</p>
+ </div>
+</div>
+
+<div id="train">
+ <div class="bg" id="tbg"></div>
+ <div class="inner">
+  <div class="ph" id="tph">READY</div>
+  <div class="big" id="tnum">10</div>
+  <div class="combo" id="tcombo">—</div>
+  <div class="rinfo" id="trinfo">ROUND 1 / 4</div>
+  <div class="tctl"><button class="tbtn" id="tpause" onclick="pauseT()">暂停</button><button class="tbtn dark" onclick="quitT()">结束</button></div>
+ </div>
+</div>
+<div id="toast"></div>
+<script>
+var KEY='rounds_v1';
+var D={};
+try{D=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+if(!D.log)D.log={};
+function $(i){return document.getElementById(i)}
+function save(){localStorage.setItem(KEY,JSON.stringify(D))}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1700)}
+/* 动作池 */
+var MOVES=[
+{n:'JAB',z:'前手直拳',t:'快出快收 · 嘶声呼气',c:'#F0413C'},
+{n:'CROSS',z:'后手直拳',t:'蹬地转胯 · 拧腰送肩',c:'#2BB3C0'},
+{n:'HOOK',z:'摆拳',t:'横向弧线 · 攻侧翼',c:'#C6D93A'},
+{n:'UPPER',z:'上勾拳',t:'由下向上 · 整条动力链',c:'#F2B7CE'},
+{n:'KNEE',z:'提膝',t:'抬到髋高 · 核心绷紧',c:'#F0413C'},
+{n:'KICK',z:'前踢',t:'先提膝再踢出 · 收腿要快',c:'#2BB3C0'},
+{n:'SIDE',z:'侧踢',t:'侧面整体推进 · 支撑腿微屈',c:'#C6D93A'},
+{n:'RH',z:'回旋踢',t:'胯部旋转像鞭子 · 平衡收腿',c:'#F2B7CE'},
+{n:'DODGE',z:'左右躲闪',t:'小幅度 · 眼睛不离开目标',c:'#F0413C'},
+{n:'MOVE',z:'前后滑步',t:'碎步移动 · 双脚不交叉',c:'#2BB3C0'},
+];
+function renderCombos(){
+ $('combos').innerHTML=MOVES.map(function(m){return '<button class="cb" data-n="'+m.n+'"><b>'+m.n+'</b> '+m.z+'</button>'}).join('');
+ document.querySelectorAll('.cb').forEach(function(b){
+  b.onclick=function(){var m=MOVES.find(function(x){return x.n===b.getAttribute('data-n')});toast(m.z+' · '+m.t)};
+ });
+}
+/* 课程 */
+var COURSES=[
+{r:4,work:90,rest:30,name:'首秀课'},
+{r:6,work:120,rest:30,name:'日课'},
+{r:8,work:120,rest:20,name:'燃脂赛'},
+];
+var T={on:false,paused:false,phase:'',left:0,round:0,co:null,tid:null,combo:'',beeped:{}};
+function beep(kind){
+ try{
+  var ac=new (window.AudioContext||window.webkitAudioContext)();
+  var times=kind==='end'?1:(kind==='start'?3:1);
+  for(var i=0;i<times;i++){
+   var o=ac.createOscillator(),g=ac.createGain();
+   o.type='sine';o.frequency.value=kind==='rest'?660:880;
+   g.gain.setValueAtTime(0,ac.currentTime+i*.18);
+   g.gain.linearRampToValueAtTime(.25,ac.currentTime+i*.18+.02);
+   g.gain.linearRampToValueAtTime(0,ac.currentTime+i*.18+.15);
+   o.connect(g);g.connect(ac.destination);
+   o.start(ac.currentTime+i*.18);o.stop(ac.currentTime+i*.18+.16);
+  }
+  setTimeout(function(){try{ac.close()}catch(e){}},1200);
+ }catch(e){}
+}
+function newCombo(){
+ var pool=MOVES.slice();var picks=[];
+ var n=4+Math.floor(Math.random()*3);
+ for(var i=0;i<n;i++){picks.push(pool[Math.floor(Math.random()*pool.length)].n)}
+ return picks.join(' · ');
+}
+function paint(){
+ var c={READY:'#C6D93A',WORK:'#F0413C',REST:'#2BB3C0',DONE:'#1E1B18'}[T.phase];
+ $('tbg').style.background=c;
+ $('tph').textContent={READY:'准备 READY',WORK:'开打 WORK',REST:'休息 REST',DONE:'完成 DONE'}[T.phase];
+ var names={READY:'准备 · 架好预备式',WORK:'开打 · 按组合出招',REST:'休息 · 走动放松',DONE:'课打完了 · 收拳'};
+ if(T.phase!=='WORK')$('tcombo').textContent=names[T.phase];
+ else $('tcombo').textContent=T.combo;
+ $('tnum').textContent=T.left;
+ $('trinfo').textContent=T.phase==='DONE'?(T.co.name+' · '+T.co.r+' 回合全部完成'):'ROUND '+Math.min(T.round+1,T.co.r)+' / '+T.co.r+' · '+(T.round+1<=T.co.r?(T.co.work+'秒回合+'+T.co.rest+'秒休'):'');
+}
+function tick(){
+ if(!T.on||T.paused)return;
+ T.left--;
+ if(T.left<=3&&T.left>0&&T.phase!=='DONE')beep('tick');
+ if(T.left<=0){
+  if(T.phase==='READY'){T.phase='WORK';T.left=T.co.work;T.combo=newCombo();beep('start')}
+  else if(T.phase==='WORK'){
+   beep('end');
+   T.round++;
+   if(T.round>=T.co.r){T.phase='DONE';T.left=T.co.r;finish();paint();return}
+   T.phase='REST';T.left=T.co.rest;
+  }
+  else if(T.phase==='REST'){T.phase='WORK';T.left=T.co.work;T.combo=newCombo();beep('start')}
+ }
+ paint();
+ T.tid=setTimeout(tick,1000);
+}
+function startCourse(i){
+ T={on:true,paused:false,phase:'READY',left:10,round:0,co:COURSES[i],tid:null,combo:'按组合出招',beeped:{}};
+ $('home').style.display='none';$('train').style.display='flex';
+ paint();beep('start');tick();
+}
+function pauseT(){
+ if(!T.on)return;
+ if(T.paused){T.paused=false;$('tpause').textContent='暂停';tick()}
+ else{T.paused=true;clearTimeout(T.tid);$('tpause').textContent='继续'}
+}
+function quitT(){
+ var done=T.phase==='WORK'?T.round:T.round;
+ if(done>0)record(done);
+ clearTimeout(T.tid);T.on=false;
+ $('train').style.display='none';$('home').style.display='block';
+}
+function finish(){
+ record(T.co.r);
+ toast('🥊 '+T.co.name+' 完成 · '+T.co.r+' 回合');
+}
+function record(rounds){
+ var d=new Date();var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ if(!D.log[k])D.log[k]=0;
+ D.log[k]+=rounds;save();renderStats();renderHist();
+}
+/* 统计 */
+function renderStats(){
+ var ks=Object.keys(D.log);
+ var tot=0;ks.forEach(function(k){tot+=D.log[k]});
+ $('stTotal').textContent=tot;$('stDays').textContent=ks.length;
+ var n=0,d=new Date();
+ for(;;){var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if(D.log[k])n++;else break;d.setDate(d.getDate()-1)}
+ $('stStreak').textContent=n;
+}
+function renderHist(){
+ var ks=Object.keys(D.log).sort().reverse().slice(0,8);
+ $('hist').innerHTML=ks.map(function(k){
+  return '<div class="hrow"><span class="d">'+k.slice(5)+'</span><span class="r">×'+D.log[k]+' 回合</span>'+(D.log[k]>=6?'<span style="color:#C6D93A;font-weight:900">★ 今日猛击</span>':'')+'</div>';
+ }).join('')||'<div style="font-size:.72rem;color:#A29B8B;padding:8px 2px">还没有记录 · 选一节课开打</div>';
+}
+/* 声音家规：hidden 时暂停训练并静音提示 */
+function onVis(hid){
+ if(hid&&T.on&&!T.paused){pauseT();toast('⏸ 离开页面 · 训练已暂停')}
+}
+document.addEventListener('visibilitychange',function(){onVis(document.hidden)});
+renderCombos();renderStats();renderHist();
+</script>
+</body>
+</html>
